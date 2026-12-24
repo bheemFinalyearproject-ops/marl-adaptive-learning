@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'register' %}Create Account{% else %}Sign In{% endif %} · MARL Learn{% endblock %}
+{% block body_class %}auth-body{% endblock %}
+
+{% block content %}
+<main class="auth-shell">
+  <section class="auth-showcase" aria-label="Platform Overview">
+    <div class="auth-brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="22" height="22">
+          <circle cx="8" cy="9" r="3" fill="currentColor" />
+          <circle cx="20" cy="9" r="3" fill="currentColor" opacity="0.65" />
+          <circle cx="14" cy="20" r="3.2" fill="currentColor" />
+          <path d="M8 9L20 9L14 20Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.7" />
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">MARL Learn</div>
+        <div class="brand-sub">Multi-Agent Adaptive Education</div>
+      </div>
+    </div>
+
+    <div class="auth-hero">
+      <h1>Personalized learning guided by four cooperating AI agents.</h1>
+      <p>
+        Every quiz answer, study pause, and peer discussion updates a live reinforcement learning loop — pairing Student, Tutor, Evaluator, and Coordinator agents to adapt difficulty and keep every learner progressing fairly.
+      </p>
+    </div>
+
+    <div class="auth-diagram" aria-label="Cooperative Agent Architecture">
+      <svg viewBox="0 0 460 190" width="100%" role="img" aria-label="Diagram of Student, Tutor, Evaluator, and Coordinator agents exchanging reward and policy updates">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E" opacity="0.65"/>
+          </marker>
+        </defs>
+        <!-- Links -->
+        <line x1="115" y1="52" x2="210" y2="52" stroke="#0F766E" stroke-opacity="0.45" stroke-width="1.8" marker-end="url(#arr)"/>
+        <line x1="340" y1="52" x2="340" y2="112" stroke="#0F766E" stroke-opacity="0.45" stroke-width="1.8" marker-end="url(#arr)"/>
+        <line x1="215" y1="142" x2="120" y2="142" stroke="#0F766E" stroke-opacity="0.45" stroke-width="1.8" marker-end="url(#arr)"/>
+        <line x1="65" y1="114" x2="65" y2="80" stroke="#0F766E" stroke-opacity="0.45" stroke-width="1.8" marker-end="url(#arr)"/>
+        <line x1="120" y1="68" x2="225" y2="122" stroke="#0369A1" stroke-opacity="0.3" stroke-dasharray="4 4" stroke-width="1.4"/>
+
+        <!-- Nodes -->
+        <rect x="12" y="24" width="108" height="54" rx="12" fill="#FFFFFF" stroke="#D5DCE2"/>
+        <text x="66" y="47" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#111827">Student Agent</text>
+        <text x="66" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#64748B">State vector S</text>
+
+        <rect x="218" y="24" width="160" height="54" rx="12" fill="#E6F4F1" stroke="#99D6CE"/>
+        <text x="298" y="47" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#0F766E">Evaluator Agent</text>
+        <text x="298" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#115E59">Reward R & feedback</text>
+
+        <rect x="218" y="114" width="160" height="54" rx="12" fill="#FFFFFF" stroke="#D5DCE2"/>
+        <text x="298" y="137" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#111827">Tutor Agent</text>
+        <text x="298" y="154" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#64748B">Q-Learning policy π(a|s)</text>
+
+        <rect x="12" y="114" width="112" height="54" rx="12" fill="#E0F2FE" stroke="#BAE6FD"/>
+        <text x="68" y="137" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#0369A1">Coordinator</text>
+        <text x="68" y="154" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#075985">Pods & QMIX fairness</text>
+
+        <text x="166" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#0F766E">answer</text>
+        <text x="385" y="99" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#0F766E">Rₜ</text>
+        <text x="168" y="135" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#0F766E">Q_tot</text>
+        <text x="48" y="99" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#0F766E">adapt</text>
+      </svg>
+    </div>
+
+    <div class="auth-meta-row">
+      <div><strong>Django + Python</strong><span>Backend & MARL Engine</span></div>
+      <div><strong>SQL / MySQL 8</strong><span>Normalized Schema</span></div>
+      <div><strong>Q-Learning · QMIX</strong><span>Interpretable Policies</span></div>
+    </div>
+  </section>
+
+  <section class="auth-panel">
+    <div class="auth-card">
+      <div class="auth-tabs" role="tablist">
+        <a href="{% url 'login' %}" class="auth-tab {% if mode == 'login' %}active{% endif %}">Sign In</a>
+        <a href="{% url 'register' %}" class="auth-tab {% if mode == 'register' %}active{% endif %}">Create Account</a>
+      </div>
+
+      {% if error %}
+      <div class="alert alert-error" role="alert">{{ error }}</div>
+      {% endif %}
+
+      {% if mode == 'register' %}
+      <form method="post" action="{% url 'register' %}" class="auth-form" id="register-form">
+        {% csrf_token %}
+        <h2>Start your adaptive workspace</h2>
+        <p class="muted">Join as a student or tutor to access live MARL recommendations.</p>
+
+        <div class="form-row">
+          <label for="reg-fullname">Full Name</label>
+          <input id="reg-fullname" name="full_name" type="text" placeholder="e.g. Priya Menon" required />
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="reg-username">Username</label>
+            <input id="reg-username" name="username" type="text" placeholder="priya" required />
+          </div>
+          <div class="form-row">
+            <label for="reg-role">Role</label>
+            <select id="reg-role" name="role">
+              <option value="student" selected>Student</option>
+              <option value="tutor">Tutor</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="reg-email">Email</label>
+          <input id="reg-email" name="email" type="email" placeholder="priya@university.edu" required />
+        </div>
+        <div class="form-row">
+          <label for="reg-style">Preferred Learning Style</label>
+          <select id="reg-style" name="learning_style">
+            <option value="practice">Hands-on Practice</option>
+            <option value="visual">Visual & Worked Examples</option>
+            <option value="collaborative">Peer Collaborative</option>
+            <option value="theoretical">Conceptual & Theoretical</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="reg-password">Password</label>
+          <input id="reg-password" name="password" type="password" placeholder="Minimum 6 characters" minlength="6" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+      </form>
+      {% else %}
+      <form method="post" action="{% url 'login' %}" class="auth-form" id="login-form">
+        {% csrf_token %}
+        <h2>Welcome back</h2>
+        <p class="muted">Sign in to resume your personalized learning path.</p>
+
+        <div class="form-row">
+          <label for="login-username">Username</label>
+          <input id="login-username" name="username" type="text" value="" placeholder="aarav" required autocomplete="username" />
+        </div>
+        <div class="form-row">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" value="" placeholder="Enter password" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="btn-login-submit">Sign In to Dashboard</button>
+      </form>
+
+      <div class="demo-divider"><span>Quick Demo Access</span></div>
+      <div class="demo-grid">
+        <button type="button" class="demo-btn" data-user="aarav" data-pass="student123">
+          <strong>Student</strong>
+          <span>aarav · student123</span>
+        </button>
+        <button type="button" class="demo-btn" data-user="dr.meera" data-pass="tutor123">
+          <strong>Tutor</strong>
+          <span>dr.meera · tutor123</span>
+        </button>
+        <button type="button" class="demo-btn" data-user="admin" data-pass="admin123">
+          <strong>Admin</strong>
+          <span>admin · admin123</span>
+        </button>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.querySelectorAll('.demo-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('login-username').value = btn.dataset.user;
+      document.getElementById('login-password').value = btn.dataset.pass;
+      document.getElementById('login-form').submit();
+    });
+  });
+</script>
+{% endblock %}
